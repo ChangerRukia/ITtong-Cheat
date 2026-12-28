@@ -1,6 +1,6 @@
 <div align="center">
 
-![版本](https://img.shields.io/badge/version-v1.1.19-blue) ![Python](https://img.shields.io/badge/Python-3.8-3776AB?logo=python&logoColor=white) ![平台](https://img.shields.io/badge/Windows-64bit-0078D6?logo=windows&logoColor=white) ![界面](https://img.shields.io/badge/UI-Tkinter-4B8BBE) ![状态](https://img.shields.io/badge/status-active-brightgreen)
+![版本](https://img.shields.io/badge/version-v1.1.91-blue) ![Python](https://img.shields.io/badge/Python-3.8-3776AB?logo=python&logoColor=white) ![平台](https://img.shields.io/badge/Windows-64bit-0078D6?logo=windows&logoColor=white) ![界面](https://img.shields.io/badge/UI-Tkinter-4B8BBE) ![状态](https://img.shields.io/badge/status-active-brightgreen)
 
 # Ittong-Cheat
 
@@ -10,7 +10,8 @@
 
 针对 IT通 学科答题客户端的内存读取与解析工具。客户端是 Nuitka 打包的 Python 3.8 + PyQt5 程序，这个项目通过读它的进程内存拿到题目、选项、答案和评分规则，再做成一个好用的查看与辅助界面。
 
-项目从 2026 年 12 月 16 日的 v1.0 开始，一直更新到现在的 v1.1.19。
+核心内存读取代码早在 2026 年 7 月 23 日已经构成 v1.0
+随着需求与反应不断增加，项目从 2026 年 12 月 16 日的 v1.1 开始，一直更新到现在的 v1.1.19。
 
 ## 功能
 
