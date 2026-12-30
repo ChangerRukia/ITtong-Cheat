@@ -1,6 +1,6 @@
 <div align="center">
 
-![版本](https://img.shields.io/badge/version-v1.1.19-red) ![Python](https://img.shields.io/badge/Python-3.8-3776AB?logo=python&logoColor=white) ![平台](https://img.shields.io/badge/Windows-64bit-0078D6?logo=windows&logoColor=white) ![界面](https://img.shields.io/badge/UI-Tkinter-4B8BBE) ![状态](https://img.shields.io/badge/status-active-brightgreen)
+![版本](https://img.shields.io/badge/version-v1.1.20-red) ![Python](https://img.shields.io/badge/Python-3.8-3776AB?logo=python&logoColor=white) ![平台](https://img.shields.io/badge/Windows-64bit-0078D6?logo=windows&logoColor=white) ![界面](https://img.shields.io/badge/UI-Tkinter-4B8BBE) ![状态](https://img.shields.io/badge/status-active-brightgreen)
 
 # Ittong-Cheat
 
@@ -172,10 +172,11 @@ python ittong_cheat.py --version
 | v1.1.17 | 2026-12-23 | 界面显示版本号，加 `--version`                                                    |
 | v1.1.18 | 2026-12-26 | 联网官方答案增强：提取 JWT 调官方接口，补全标准答案和完整评分规则，加 `--offline`                        |
 | v1.1.19 | 2026-12-26 | 界面重排，标题只留版本号，按钮移到左侧边栏，高 DPI 适配，修多任务考试模式显示不全                              |
+| v1.1.20 | 2026-12-30 | 扫描稳定性修复：结果处理异常保护、轮询不中断、看门狗与自动补扫、联网失败缓存与熔断、修复 GUI 记录 PID、状态栏显示耗时 |
 
 ### 最近一次更新
 
-26.12.26 v1.1.19 界面重排和高分辨率适配，窗口标题只保留版本号。程序底部功能按钮全部移到左侧边栏，主区域只保留状态栏、题目详情和答案汇总两个标签页。支持高分屏显示，字号和窗口随屏幕自动放大。修复考试模式在多个任务下选择题答案显示不全的问题，现在默认合并显示全部任务的选择题，可滚动查看，也可在右键菜单只看某个任务。
+26.12.30 v1.1.20 扫描稳定性修复。扫描结果在界面上处理出错时，轮询循环和忙碌状态可能卡死，之后重新扫描和自动刷新都没反应，看起来像只能用一次。现在结果处理每一步都做了异常保护，出错写入脚本目录的日志并提示；增加扫描看门狗和扫描中再次点击后的自动补扫，超过 150 秒强制复位；联网官方答案增加失败缓存和熔断，断网时不再拖慢扫描；修复界面未记录当前 IT通 进程号导致注入和自动打字兜底不可用的问题；状态栏显示扫描耗时。
 
 ## 踩过的坑
 
@@ -189,6 +190,7 @@ python ittong_cheat.py --version
 - 多任务考试模式显示不全：原来只取当前一个任务的速记，现在改成默认合并所有任务
 - 评分规则里的噪声：scorer 库本身也有 `BEGINCOMMENT`，会误当成题目规则，得过滤掉
 - 注入时切题错位：页面切换是异步的，后来改成按题干匹配，并按任务的题目顺序做校对
+- 扫描每次开机只能用一次：界面填结果时抛异常会让轮询停掉、busy 不复位，后来的重新扫描全被忽略；加了结果处理异常保护、看门狗和补扫后才稳定
 
 ## 技术细节
 
@@ -228,7 +230,7 @@ v1.1.18 之后优先走联网官方答案，会拿到标准答案和完整的评
 按任务分组，每 5 题一行，`1-5 CADBC` 就是第 1 到 5 题的答案依次是 C、A、D、B、C。多选题连写，比如 AB。
 
 **支持 Win7 吗？**
-支持，便携版补了 UCRT 运行库。
+支持，补了 UCRT 运行库。
 
 ## 免责声明
 
