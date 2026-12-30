@@ -1,6 +1,6 @@
 <div align="center">
 
-![版本](https://img.shields.io/badge/version-v1.1.20-red) ![Python](https://img.shields.io/badge/Python-3.8-3776AB?logo=python&logoColor=white) ![平台](https://img.shields.io/badge/Windows-64bit-0078D6?logo=windows&logoColor=white) ![界面](https://img.shields.io/badge/UI-Tkinter-4B8BBE) ![状态](https://img.shields.io/badge/status-active-brightgreen)
+![版本](https://img.shields.io/badge/version-v1.1.20-red) ![Python](https://img.shields.io/badge/Python-3.8-3776AB?logo=python&logoColor=white) ![平台](https://img.shields.io/badge/Windows-64bit-0078D6?logo=windows&logoColor=white) ![Win7](https://img.shields.io/badge/Win7-compatible-00A4EF?logo=windows&logoColor=white) ![界面](https://img.shields.io/badge/UI-Tkinter-4B8BBE) ![运行时](https://img.shields.io/badge/runtime-Portable-pink) ![状态](https://img.shields.io/badge/status-active-blank) ![License](https://img.shields.io/badge/license-MIT-yellow) 
 
 # Ittong-Cheat
 
