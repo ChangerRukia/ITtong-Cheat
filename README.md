@@ -1,6 +1,6 @@
 <div align="center">
 
-![版本](https://img.shields.io/badge/version-v1.1.21.2-red) ![Python](https://img.shields.io/badge/Python-3.8-3776AB?logo=python&logoColor=white) ![平台](https://img.shields.io/badge/Windows-64bit-0078D6?logo=windows&logoColor=white)   ![License](https://img.shields.io/badge/license-MIT-yellow) 
+![版本](https://img.shields.io/badge/version-v1.1.21.2-red) ![Python](https://img.shields.io/badge/Python-3.8-3776AB?logo=python&logoColor=white) ![平台](https://img.shields.io/badge/Windows-64bit-0078D6?logo=windows&logoColor=white)   ![License](https://img.shields.io/badge/license-MIT-yellow) ![桓台县实验学校](assets/htsyz-badge-v2.svg)
 
 # Ittong-Cheat
 
