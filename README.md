@@ -1,6 +1,6 @@
 <div align="center">
 
-![版本](https://img.shields.io/badge/version-v1.1.21.2-red) ![Python](https://img.shields.io/badge/Python-3.8-3776AB?logo=python&logoColor=white) ![平台](https://img.shields.io/badge/Windows-64bit-0078D6?logo=windows&logoColor=white)   ![License](https://img.shields.io/badge/license-MIT-yellow) ![桓台县实验学校](assets/htsyz-badge-v2.svg)
+![版本](https://img.shields.io/badge/version-v1.1.22-red) ![Python](https://img.shields.io/badge/Python-3.8-3776AB?logo=python&logoColor=white) ![平台](https://img.shields.io/badge/Windows-64bit-0078D6?logo=windows&logoColor=white)   ![License](https://img.shields.io/badge/license-MIT-yellow) ![桓台县实验学校](assets/htsyz-badge-v2.svg)
 
 # Ittong-Cheat
 
@@ -11,7 +11,7 @@
 针对 IT通 学科答题客户端的内存读取与解析工具。客户端是 Nuitka 打包的 Python 3.8 + PyQt5 程序，这个项目通过读它的进程内存拿到题目、选项、答案和评分规则，再做成一个好用的查看与辅助界面。
 
 核心内存读取代码早在 2026 年 7 月 23 日已经构成 v1.0
-随着需求与反应不断增加，正式项目从 2026 年 12 月 16 日的 v1.1 开始，一直更新到现在的 v1.1.21.2。
+随着需求与反应不断增加，正式项目从 2026 年 12 月 16 日的 v1.1 开始。
 
 ## 功能
 
@@ -175,10 +175,11 @@ python ittong_cheat.py --version
 | v1.1.20 | 2026-12-30 | 扫描稳定性修复：结果处理异常保护、轮询不中断、看门狗与自动补扫、联网失败缓存与熔断、修复 GUI 记录 PID、状态栏显示耗时 |
 | v1.1.21.1 | 2026-12-31 | 网页题读取每条评分要求，命令行题解析 scoring_points 显示命令和分值，接口补充回填 cmd_content |
 | v1.1.21.2 | 2026-12-31 | 修正连线题答案标注：改为按位置显示左第几个连右第几个，附两种标号写法对照，汇总和考试模式同步 |
+| v1.1.22 | 2027-1-1 | 修复几个潜在问题并提升扫描速度 |
 
 ### 最近一次更新
 
-26.12.31 v1.1.21.2 修正连线题答案标注。部分连线图左列是字母、右列是序号，旧版固定按左列序号右列字母会给反，现在按位置显示左第几个连右第几个，并附两种标号写法的对照，汇总页和考试模式同步生效。
+27.01.01 v1.1.22 修复几个潜在问题并提升扫描速度。目标进程同时加载 python3.dll 和 python38.dll 时会选错模块导致扫描报错，现在优先选择真正的 python3x.dll。PyBytes 长度字段读错偏移导致字节串解析异常的问题已修正。联网补全改为多线程并发请求，熔断计数加了线程锁，网络慢时不再逐题等待。内存扫描增加了区域缓存和批量读取，先快速筛选字典键再解析对象，减少重复查找和无效对象解析。同一条件下扫描耗时从约 3 秒降到约 1.8 秒。
 
 ## 踩过的坑
 
